@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CoffeeLab | Testes Automatizados</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #F5EFE6;
+            color: #302019;
+            margin: 0;
+            padding: 30px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #E8DED3;
+        }
+
+        .card strong {
+            display: block;
+            font-size: 30px;
+            margin-top: 8px;
+        }
+
+        #passed {
+            color: #388E3C;
+        }
+
+        #failed {
+            color: #C62828;
+        }
+
+        .test {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .success {
+            border-left: 5px solid #388E3C;
+        }
+
+        .error {
+            border-left: 5px solid #C62828;
+        }
+
+        .test p {
+            margin-bottom: 0;
+            color: #C62828;
+        }
+
+        #status {
+            background: #302019;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #795548;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .summary {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main>
+
+        <h1>☕ CoffeeLab — Testes</h1>
+
+        <p>
+            Validação automatizada dos padrões de projeto
+            e das regras de negócio.
+        </p>
+
+        <section class="summary">
+
+            <article class="card">
+                Total de testes
+                <strong id="total">0</strong>
+            </article>
+
+            <article class="card">
+                Aprovados
+                <strong id="passed">0</strong>
+            </article>
+
+            <article class="card">
+                Reprovados
+                <strong id="failed">0</strong>
+            </article>
+
+        </section>
+
+        <div id="status" role="status">
+            Executando testes...
+        </div>
+
+        <section id="results"></section>
+
+        <a href="../index.html">
+            ← Voltar para o CoffeeLab
+        </a>
+
+    </main>
+
+    <script type="module" src="./coffeelab.test.js"></script>
+
+</body>
+
+</html>

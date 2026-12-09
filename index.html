@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="CoffeeLab - Simulador interativo de gerenciamento de cafeteria">
+
+    <title>CoffeeLab | Gerenciamento de Cafeteria</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-content">
+
+            <div class="brand">
+                <div class="brand-icon">☕</div>
+
+                <div>
+                    <h1>CoffeeLab</h1>
+                    <p>Uma experiência em cada xícara.</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <span class="shop-status" id="shop-status">
+                    <span class="status-dot"></span>
+                    Cafeteria aberta
+                </span>
+
+                <button type="button" id="sound-button" class="icon-button" aria-label="Alternar som"
+                    aria-pressed="true" title="Alternar som">
+                    🔊
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <span class="eyebrow">PAINEL DE GERENCIAMENTO</span>
+
+            <h2>Bem-vindo ao CoffeeLab!</h2>
+
+            <p>
+                Prepare bebidas, personalize pedidos e gerencie
+                sua cafeteria em um só lugar.
+            </p>
+        </section>
+
+        <section class="dashboard" aria-label="Indicadores da cafeteria">
+
+            <article class="stat-card">
+                <div class="stat-icon">💰</div>
+
+                <div>
+                    <p>Faturamento total</p>
+                    <h3 id="total-revenue">R$ 0,00</h3>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon">🛍️</div>
+
+                <div>
+                    <p>Vendas realizadas</p>
+                    <h3 id="total-sales">0</h3>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon">🕒</div>
+
+                <div>
+                    <p>Pedidos pendentes</p>
+                    <h3 id="pending-orders">0</h3>
+                </div>
+            </article>
+
+        </section>
+
+        <div class="main-layout">
+
+            <div class="left-column">
+
+                <section class="panel">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">PASSO 01</span>
+                            <h2>Nosso cardápio</h2>
+                            <p>Selecione a bebida do cliente.</p>
+                        </div>
+
+                        <span class="section-icon">☕</span>
+                    </div>
+
+                    <div class="menu-grid" id="menu-grid">
+
+                        <button type="button" class="drink-card" data-drink="espresso" aria-pressed="false">
+
+                            <div class="drink-image">
+                                <img src="./assets/images/espresso.jpg" alt="Xícara de espresso">
+                            </div>
+
+                            <div class="drink-info">
+                                <h3>Espresso</h3>
+                                <p>Café intenso e encorpado.</p>
+                                <strong>R$ 5,00</strong>
+                            </div>
+                        </button>
+
+                        <button type="button" class="drink-card" data-drink="cappuccino" aria-pressed="false">
+
+                            <div class="drink-image">
+                                <img src="./assets/images/cappuccino.jpg" alt="Xícara de cappuccino">
+                            </div>
+
+                            <div class="drink-info">
+                                <h3>Cappuccino</h3>
+                                <p>Café, leite e espuma cremosa.</p>
+                                <strong>R$ 9,00</strong>
+                            </div>
+                        </button>
+
+                        <button type="button" class="drink-card" data-drink="latte" aria-pressed="false">
+
+                            <div class="drink-image">
+                                <img src="./assets/images/latte.jpg" alt="Copo de latte">
+                            </div>
+
+                            <div class="drink-info">
+                                <h3>Latte</h3>
+                                <p>Espresso suave com leite.</p>
+                                <strong>R$ 10,00</strong>
+                            </div>
+                        </button>
+
+                        <button type="button" class="drink-card" data-drink="mocha" aria-pressed="false">
+
+                            <div class="drink-image">
+                                <img src="./assets/images/mocha.jpg" alt="Xícara de mocha com chocolate">
+                            </div>
+
+                            <div class="drink-info">
+                                <h3>Mocha</h3>
+                                <p>Café com leite e chocolate.</p>
+                                <strong>R$ 12,00</strong>
+                            </div>
+                        </button>
+
+                    </div>
+                </section>
+
+                <section class="panel">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">PASSO 02</span>
+                            <h2>Personalize sua bebida</h2>
+                            <p>Adicione ingredientes especiais.</p>
+                        </div>
+
+                        <span class="section-icon">✨</span>
+                    </div>
+
+                    <div class="extras-list" id="extras-list">
+
+                        <label class="extra-option">
+                            <input type="checkbox" data-extra="chocolate">
+
+                            <span class="extra-name">
+                                🍫 Chocolate
+                            </span>
+
+                            <strong>+ R$ 2,00</strong>
+                        </label>
+
+                        <label class="extra-option">
+                            <input type="checkbox" data-extra="chantilly">
+
+                            <span class="extra-name">
+                                🍦 Chantilly
+                            </span>
+
+                            <strong>+ R$ 3,00</strong>
+                        </label>
+
+                        <label class="extra-option">
+                            <input type="checkbox" data-extra="caramelo">
+
+                            <span class="extra-name">
+                                🍯 Caramelo
+                            </span>
+
+                            <strong>+ R$ 2,50</strong>
+                        </label>
+
+                    </div>
+                </section>
+
+                <section class="panel">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">PASSO 03</span>
+                            <h2>Estratégia de desconto</h2>
+                            <p>Escolha a condição comercial.</p>
+                        </div>
+
+                        <span class="section-icon">🏷️</span>
+                    </div>
+
+                    <div class="discount-list" id="discount-list">
+
+                        <label class="discount-option">
+                            <input type="radio" name="discount" value="normal" checked>
+
+                            <span>Preço normal</span>
+                            <strong>0%</strong>
+                        </label>
+
+                        <label class="discount-option">
+                            <input type="radio" name="discount" value="loyalty">
+
+                            <span>Cliente fidelidade</span>
+                            <strong>10%</strong>
+                        </label>
+
+                        <label class="discount-option">
+                            <input type="radio" name="discount" value="happy-hour">
+
+                            <span>Happy Hour</span>
+                            <strong>20%</strong>
+                        </label>
+
+                    </div>
+                </section>
+
+            </div>
+
+            <aside class="right-column">
+
+                <section class="panel order-panel">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">PASSO 04</span>
+                            <h2>Resumo do pedido</h2>
+                            <p id="order-number">Novo pedido</p>
+                        </div>
+
+                        <span class="section-icon">🧾</span>
+                    </div>
+
+                    <div class="order-preview">
+                        <span class="preview-icon">☕</span>
+
+                        <h3 id="selected-drink">
+                            Nenhuma bebida selecionada
+                        </h3>
+
+                        <p id="order-description">
+                            Selecione uma bebida no cardápio.
+                        </p>
+                    </div>
+
+                    <div class="price-details">
+
+                        <div class="price-row">
+                            <span>Valor da bebida</span>
+                            <strong id="drink-price">R$ 0,00</strong>
+                        </div>
+
+                        <div class="price-row">
+                            <span>Adicionais</span>
+                            <strong id="extras-price">R$ 0,00</strong>
+                        </div>
+
+                        <div class="price-row">
+                            <span>Subtotal</span>
+                            <strong id="subtotal-price">R$ 0,00</strong>
+                        </div>
+
+                        <div class="price-row discount-value">
+                            <span>Desconto</span>
+                            <strong id="discount-price">R$ 0,00</strong>
+                        </div>
+
+                        <div class="price-row total-price">
+                            <span>Total</span>
+                            <strong id="order-total">R$ 0,00</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="action-buttons">
+
+                        <button type="button" id="prepare-button" class="btn btn-primary">
+                            ☕ Preparar pedido
+                        </button>
+
+                        <button type="button" id="ready-button" class="btn btn-secondary" disabled>
+                            ✓ Marcar como pronto
+                        </button>
+
+                        <button type="button" id="finish-button" class="btn btn-success" disabled>
+                            Finalizar venda
+                        </button>
+
+                        <div class="action-grid">
+
+                            <button type="button" id="undo-button" class="btn btn-outline" disabled>
+                                ↶ Desfazer
+                            </button>
+
+                            <button type="button" id="cancel-button" class="btn btn-danger" disabled>
+                                Cancelar
+                            </button>
+
+                        </div>
+
+                        <button type="button" id="new-order-button" class="btn btn-outline" disabled>
+                            + Novo pedido
+                        </button>
+
+                    </div>
+                </section>
+
+                <section class="panel">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Status do pedido</h2>
+                            <p>Acompanhe cada etapa.</p>
+                        </div>
+                    </div>
+
+                    <div class="current-status" id="current-status" aria-live="polite">
+                        Aguardando
+                    </div>
+
+                    <ol class="order-timeline" id="order-timeline">
+
+                        <li class="timeline-item active" data-state="waiting">
+                            <span class="timeline-dot"></span>
+                            <span>Aguardando pedido</span>
+                        </li>
+
+                        <li class="timeline-item" data-state="preparing">
+                            <span class="timeline-dot"></span>
+                            <span>Em preparação</span>
+                        </li>
+
+                        <li class="timeline-item" data-state="ready">
+                            <span class="timeline-dot"></span>
+                            <span>Pedido pronto</span>
+                        </li>
+
+                        <li class="timeline-item" data-state="delivered">
+                            <span class="timeline-dot"></span>
+                            <span>Pedido entregue</span>
+                        </li>
+
+                    </ol>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+        <section class="panel history-panel">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">REGISTROS</span>
+                    <h2>Histórico de vendas</h2>
+                    <p>Acompanhe os pedidos finalizados.</p>
+                </div>
+
+                <span class="section-icon">📋</span>
+            </div>
+
+            <div class="table-container">
+                <table class="history-table">
+
+                    <thead>
+                        <tr>
+                            <th>Pedido</th>
+                            <th>Bebida</th>
+                            <th>Desconto</th>
+                            <th>Valor</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="sales-history">
+                        <tr>
+                            <td colspan="5" class="empty-history">
+                                Nenhuma venda realizada até o momento.
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="notification" class="notification" role="status" aria-live="polite"></div>
+
+    <footer class="footer">
+        <p>
+            CoffeeLab © 2026 | Projeto acadêmico de Padrões de Projeto
+        </p>
+
+        <p>Desenvolvido por Daniel Barbosa Ramos.</p>
+    </footer>
+
+    <script type="module" src="./js/main.js"></script>
+
+</body>
+
+</html>

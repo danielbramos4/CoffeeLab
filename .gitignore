@@ -1,0 +1,27 @@
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Configurações locais de editores
+.vscode/
+.idea/
+
+# Dependências
+node_modules/
+
+# Arquivos temporários
+*.tmp
+*.log
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+.venv/
+
+# Cobertura de testes
+coverage/
