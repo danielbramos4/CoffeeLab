@@ -7,6 +7,21 @@
 ![Design Patterns](https://img.shields.io/badge/Design_Patterns-9-795548?style=for-the-badge)
 ![LocalStorage](https://img.shields.io/badge/LocalStorage-Enabled-388E3C?style=for-the-badge)
 
+
+## 🌐 Demonstração online
+
+A aplicação está disponível publicamente através
+do GitHub Pages.
+
+[![Acessar aplicação](https://img.shields.io/badge/Acessar-CoffeeLab-795548?style=for-the-badge&logo=github)](https://danielbramos4.github.io/CoffeeLab/)
+
+[![Testes automatizados](https://img.shields.io/badge/Executar-Testes-388E3C?style=for-the-badge)](https://danielbramos4.github.io/CoffeeLab/tests/)
+
+- **Aplicação:** https://danielbramos4.github.io/CoffeeLab/
+- **Repositório:** https://github.com/danielbramos4/CoffeeLab
+- **Testes:** https://danielbramos4.github.io/CoffeeLab/tests/
+
+
 ## 📋 Sobre o projeto
 
 O **CoffeeLab** é uma aplicação web de página única
